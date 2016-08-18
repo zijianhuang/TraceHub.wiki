@@ -1,0 +1,1 @@
+If you decide to use the Identity database coming with this project, you may notice there's a command program AuthDbCreator that create a user named "api" with role "api" and password "Aaaaaaaa*7". Please feel free to 
