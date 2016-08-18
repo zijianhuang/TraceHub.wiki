@@ -1,0 +1,25 @@
+This is an ASP.NET Web API project, and currently the auth is utilizing ASP.NET Identity 2. You have a choice to use the existing auth system, or the one coming with this project. Because by the nature of TraceHub, there will probably just a few technical users would be using it. To to make things simple, using the Identity system coming with this project could be a good choice.
+
+## Security
+
+While TraceHub is heavily utilizing SignalR, the Security of SignalR is governed by ASP.NET Identity 2 also used in Web API. And the role of the SignalHub is always "api", as illustrated in the following code snippet:
+
+`    [Microsoft.AspNet.SignalR.Authorize(Roles = RoleConstants.Api)]
+    [Microsoft.AspNet.SignalR.Hubs.HubName("loggingHub")]
+    public class LoggingHub : Hub<ILoggingClient>, ILogging handle a Hub operation
+`
+
+## Database
+By default, TraceHub is using ASP.NET Identity 2, since the Web service was developed on top of ASP.NET Web API. Officially TraceHub supports MS SQL and MySql/MariaDB, while you should be able to change Web.config to support SQL Express, SQL Compact.
+
+If you like to use existing Identity database shared by multiple applications, you just need to add a new role called “Api” to table aspnetroles.
+
+**Remarks:**
+
+In version 2 or up, more authentication mechanisms may be added so the ASP.NET Identity database might not be needed.
+
+## Deployment
+
+1. Create a Website called MyTraceHub for example.
+2. Ensure ASP.NET Identity 2 database is available, and at least .
+ 
