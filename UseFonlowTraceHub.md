@@ -20,6 +20,14 @@ In version 2 or up, more authentication mechanisms may be added so the ASP.NET I
 
 ## Deployment
 
-1. Create a Website called MyTraceHub for example.
-2. Ensure ASP.NET Identity 2 database is available, and at least .
+1. Ensure .NET Framework 4.6.1 is available.
+2. Create a Website called MyTraceHub for example.
+3. Ensure ASP.NET Identity 2 database is available, and at least [one user of role "api" is created](CreateApiUsers).
+4. Modify connection string definition in Web.config named "DefaultConnection".
  
+**Remarks:**
+The steps described here is quite rough, however, presuming you have done deployments of ASP.NET MVC/Web API and WCF many times.
+
+## Write Trace to TraceHub
+
+The preferred way is to [Use Fonlow.HubTraceListener](UseFonlowHubTraceListener) by your service applications.
