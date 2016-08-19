@@ -45,12 +45,16 @@ And it takes 1.5 seconds to Hub hosted in local IIS 7.5.
 * IIS 8.5
 * Running a few ASP.NET Websites, Redmine, Git Web, MariaDB, FileZilla Server, hMailServer and Funambol Server etc.
 
-So WebSockets is available.
+So [WebSockets is available](http://www.asp.net/signalr/overview/getting-started/supported-platforms).
 
 0.014 second for traces into the queue buffer, 0.0158 - 0.023 second for concurrent traces; it takes 407 milliseconds to upload sequential trace messages, to TraceHub, and 360 milliseconds to upload concurrent trace messages. 
+
+**Remarks:**
+Technically, it is possible to support WebSockets in Windows platforms lower than Win8, through http://websocket4net.codeplex.com/ and SuperWebSocket. However, this is out of the current scope of TraceHub, since TraceHub is designed for Web applications and services which should be better hosted in Windows 2012 or above.
 
 # Conclusion
 
 During the flood of 5000 trace message sequential or concurrent, Trace Hub, HubTraceListener and browsers consume very little amount of computer resources, according to the Performance Graph of Process Explorer.
 
-Having multiple instances of TraceHub Console and Web Browser listening to Trace Hub does not significantly impact on the performance of Trace Hub, even though Internet Explorer might cause Trace Hub to take longer time to push. 
+Having multiple instances of TraceHub Console and Web Browser listening to Trace Hub does not significantly impact on the performance of Trace Hub, even though Internet Explorer might cause Trace Hub to take longer time to push.
+ 
