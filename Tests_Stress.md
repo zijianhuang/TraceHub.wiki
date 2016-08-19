@@ -12,7 +12,7 @@ The tests are carried out through running TestHubTraceListener.exe in the same c
 * Windows 7 64-bit Professional
 * IIS 7.5
 
-WebSockets is unavailable, but long pooling in both server and clients. 
+WebSockets is unavailable, but long pooling between server and clients. 
 
 
 ### Tests
@@ -22,12 +22,12 @@ Run 5000 traces with ColoredConsoleTraceListener on,
 * 2.7 - 2.9 seconds for concurrent traces.
 
 Run 5000 traces with ColoredConsoleTraceListener off, 
-* 0.07 seconds for sequential traces, in comparison, Serilog+seq takes 0.53-0.73 second.
-* 0.18 seconds for concurrent traces
+* 0.07 second for sequential traces, in comparison, Serilog+seq takes 0.53-0.73 second.
+* 0.18 second for concurrent traces
 
 Run 5000 traces with ColoredConsoleTraceListener off, and TraceHub off, so all traces are buffered without sending out
-* 0.08 seconds for sequential traces, 
-* 0.22 seconds for concurrent traces
+* 0.08 second for sequential traces, 
+* 0.22 second for concurrent traces
 
 
 And it takes 1.5 seconds to send 5000 messages in the queue to Hub hosted in IIS Express.
