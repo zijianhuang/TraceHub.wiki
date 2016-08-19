@@ -13,11 +13,18 @@ The following browsers work well with Trace Hub.
 
 * Google Chrome
 * Safari
+* Google App
+
+**iPhone iOS**
+
+* Safari
+* Google App
 
 **Samsung Android**
 
 * Google Chrome
 * Internet
+* Google App
 
 
 **Remarks:**
