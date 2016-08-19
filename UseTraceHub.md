@@ -9,6 +9,8 @@ Optionally, if you have ever used the the following components, you will find it
 1. [Essential Diagnostics](https://essentialdiagnostics.codeplex.com/)
 2. [XMLPreprocess](XMLPreprocess)
 
+Please following these links to build, deploy and use.
+
 ## [Use Fonlow.TraceHub](UseFonlowTraceHub)
 ## [Use Fonlow.HubTraceListener](UseFonlowHubTraceListener)
 ## [Use TraceHub Console](UseTraceHubConsole)
