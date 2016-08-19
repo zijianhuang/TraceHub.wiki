@@ -1,0 +1,38 @@
+# Use Fonlow.HubTraceListener
+
+Fonlow.HubTraceListener is derived from Essential.Diagnostics.TraceListenerBase, thus it inherits [all good features of structured diagnostic logging](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter&referringTitle=RollingFileTraceListener). The formatted trace messages will be sent to Trace Hub, and then will be displayed in the Web UI or the TraceHub Console.
+
+To enable your .NET service applications to write traces to Trace Hub, simply add the following or alike to app.config:
+
+`  <system.diagnostics>
+    <sharedListeners>
+      <add name="hubListener" type="Fonlow.Diagnostics.HubTraceListener, Fonlow.HubTraceListener" template="{Message}{Data}" hubUrl="http://Your.TraceHub.Service" apiUser="api" apiPassword="Aaaaaa*8" instanceId="testListener" />
+    </sharedListeners>
+    <switches>
+      <add name="TraceLevelSwitch" value="Verbose" />
+    </switches>
+    <sources>
+    </sources>
+    <trace autoflush="true">
+      <listeners>
+        <clear />
+        <add name="hubListener" />
+      </listeners>
+    </trace>
+  </system.diagnostics>`
+
+In addition to attributes of Essential.Diagnostics.TraceListenerBase, here's a list of additional attributes:
+
+1. hubUrl: The URL of your Trace Hub Web service.
+2. apiUser: A user associated with role "API" in the authentication of Trace Hub.
+3. apiPassword: Password of apiUser.
+4. apiKey: Not yet used. The support for API key will be implemented soon.
+5. instanceId: Your custom identification for an instance of the service. This is optional, since ApplicationName could be good enough if you don't have multiple instances of the same service.
+
+## Troubleshooting
+
+The beauty of using a trace listener injected through app.config is, the trace listener can pick up error traces before the first line of application codes is run during startup. However, negotiating for the initial connection with Trace Hub in another computer takes time. HuTraceListner can buffer up to 100,000 trace messages, and will send them out as soon as the connection with the Hub is available. 
+
+### Connection lost with Trace Hub
+
+By default, the SignalR connection object in HubTraceListener will retry up to 7 times to reconnect. If all retries failed, the connection object will be in the disconnected state permanently. HubListener is smart enough to retry every 20 seconds with a new SignalR connection object.
