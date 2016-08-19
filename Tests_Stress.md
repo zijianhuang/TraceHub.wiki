@@ -52,3 +52,5 @@ So WebSockets is available.
 # Conclusion
 
 During the flood of 5000 trace message sequential or concurrent, Trace Hub, HubTraceListener and browsers consume very little amount of computer resources, according to the Performance Graph of Process Explorer.
+
+Having multiple instances of TraceHub Console and Web Browser listening to Trace Hub does not significantly impact on the performance of Trace Hub, even though Internet Explorer might cause Trace Hub to take longer time to push. 
