@@ -4,9 +4,12 @@ Fonlow.HubTraceListener is derived from Essential.Diagnostics.TraceListenerBase,
 
 To enable your .NET service applications to write traces to Trace Hub, simply add the following or alike to app.config:
 
-`  <system.diagnostics>
+```xml
+  <system.diagnostics>
     <sharedListeners>
-      <add name="hubListener" type="Fonlow.Diagnostics.HubTraceListener, Fonlow.HubTraceListener" template="{Message}{Data}" hubUrl="http://Your.TraceHub.Service" apiUser="api" apiPassword="Aaaaaa*8" instanceId="testListener" />
+      <add name="hubListener" type="Fonlow.Diagnostics.HubTraceListener, Fonlow.HubTraceListener" 
+           template="{Message}{Data}" 
+           hubUrl="http://Your.TraceHub.Service" apiUser="api" apiPassword="Aaaaaa*8" instanceId="testListener" />
     </sharedListeners>
     <switches>
       <add name="TraceLevelSwitch" value="Verbose" />
@@ -19,7 +22,8 @@ To enable your .NET service applications to write traces to Trace Hub, simply ad
         <add name="hubListener" />
       </listeners>
     </trace>
-  </system.diagnostics>`
+  </system.diagnostics>
+```
 
 In addition to attributes of Essential.Diagnostics.TraceListenerBase, here's a list of additional attributes:
 
