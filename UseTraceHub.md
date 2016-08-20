@@ -15,3 +15,4 @@ Please following these links to build, deploy and use.
 ## [Use Fonlow.HubTraceListener](UseFonlowHubTraceListener)
 ## [Use TraceHub Console](UseTraceHubConsole)
 ## [Use Fonlow.TraceHubSlim](UseTraceHubSlim)
+## [Make Your Own TraceHub](MakeCustomTraceHub)
