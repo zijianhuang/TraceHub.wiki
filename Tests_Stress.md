@@ -33,6 +33,7 @@ Run 5000 traces with ColoredConsoleTraceListener off, and TraceHub off, so all t
 And it takes 1.5 seconds to send 5000 messages in the queue to Hub hosted in IIS Express.
 And it takes 1.5 seconds to Hub hosted in local IIS 7.5.
 
+When flooding with 1000,000 trace messages in 20 threads, the trace listener takes around 50 seconds to send, so this is 20,000 message per second.
 
 ## Stress Tests: TraceHub and TraceListener in US East Coast, while Console / browser in a home PC in Brisbane
 
