@@ -29,4 +29,4 @@ The following browsers work well with Trace Hub.
 
 **Remarks:**
 
-It is recommended to use Google Chrome, which is the fastest in Web page rendering and accepting trace messages.
+It is recommended to use Google Chrome, which is the fastest for receiving trace messages and rendering Web page.
