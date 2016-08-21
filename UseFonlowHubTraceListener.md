@@ -2,7 +2,16 @@
 
 Fonlow.HubTraceListener is derived from Essential.Diagnostics.TraceListenerBase, thus it inherits [all good features of structured diagnostic logging](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter&referringTitle=RollingFileTraceListener). The formatted trace messages will be sent to Trace Hub, and then will be displayed in the Web UI or the TraceHub Console.
 
-To enable your .NET service applications to write traces to Trace Hub, simply add the following or alike to app.config:
+**Requirements:**
+* .NET Framework 4.5
+* Fonlow.HubTraceListener.dll
+* Fonlow.TraceHub.Common
+* Essential.Diagnostics.dll
+* Microsoft.AspNet.SignalR.Client.dll
+* Newtonsoft.Json.dll
+
+
+To enable your .NET service applications to write traces to Trace Hub, after copying respective files listed above to the bin directory or the application directory, simply add the following or alike to app.config:
 
 ```xml
   <system.diagnostics>
