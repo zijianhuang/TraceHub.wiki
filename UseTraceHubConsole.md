@@ -1,21 +1,26 @@
 # Use Trace Hub Console
 
-TraceHubConsole.exe is a Windows console application that listens to TraceHub which will push trace messages to client programs. While TraceHub has it own Web UI to display trace messages in Web browsers, some people might prefer to see trace messages constantly scrolling up. If you have used ConsoleTraceListener of System.Diagnostics or ColoredConsoleTraceListener, you may prefer to view trace messages from various distributed services in a console window. In fact, current Trace Hub Console is utilizing ColoredConsoleTraceListener to display trace messages from Trace Hub.
+TraceHubConsole.exe is a Windows console application that listens to TraceHub which will push trace messages to client programs. While TraceHub has it own Web UI to display trace messages in Web browsers, some people might prefer to see trace messages constantly scrolling up. If you have used ConsoleTraceListener of System.Diagnostics or ColoredConsoleTraceListener of Essential Diagnostics, you may prefer to view trace messages from various distributed services in a console window. In fact, current Trace Hub Console is utilizing ColoredConsoleTraceListener to display trace messages from Trace Hub.
 
-## System Config
-
-* Windows 7 or above
+## File List
 * .NET Framework 4.5 or above
+* Fonlow.TraceHubConsole.exe
+* Fonlow.TraceHub.Common.dll
+* Essential.Diagnostics.dll
+* Microsoft.AspNet.SignalR.Client.dll
+* Newtonsoft.Json.dll
 
 ## Basic Usages
 
 There are 2 ways to define the URL of TraceHub, defining in TraceHubConsole.exe.config, or inputting in command line.
 
-`  <appSettings>
+```xml
+  <appSettings>
     <add key="loggingHub" value="http://localhost:33628" />
     <add key="loggingHub_Username" value="api" />
     <add key="loggingHub_Password" value="Aaaaaa*8" />
-  </appSettings>`
+  </appSettings>
+```
 
 if these keys are missing in the config file, the program at startup will ask you to input in command line.
 
@@ -36,9 +41,15 @@ Please note, the traces were happening in the distributed services elsewhere, no
 
 If you happen to use some of the trace listeners of Essential.Diagnostics, you should define a very simple template, like this:
 
-`<add name="rollingFile" type="Essential.Diagnostics.RollingFileTraceListener, Essential.Diagnostics" template="{EventType}: {Message}" />`
+```xml
+<add name="rollingFile" type="Essential.Diagnostics.RollingFileTraceListener, Essential.Diagnostics" template="{EventType}: {Message}" />
+```
 
 Most of the [Template Parameters](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter&referringTitle=RollingFileTraceListener) of the trace listener shouldn't be used, since they are of local process data of the Console. If you do want to get those data of the event sources of distributed services, you should apply these Template Parameters in the definition of the HubTraceListener injected in each service instance, so the information will be included in the trace messages being sent to Trace Hub.
+
+**Remarks**
+
+Because Trace Hub Console is a Windows console application, it can be running without a user logged on. So if you want to persist all the trace messages into text files or database, you may run the Console in a server machine, either a traditional machine/VM or managed service of the Cloud, and remove ColoredConsoleTraceListener from element sharedListeners. For good reliability, you may want to make the Console run in the same zone of Trace Hub.
 
 
 ## Troubleshooting
@@ -48,5 +59,4 @@ It's Internet. It doesn't cooperate. At some point everything is going to go sou
 ### Connection lost with Trace Hub
 
 By default, the SignalR connection object in the Console will retry up to 7 times to reconnect. If all retries failed, the connection object will be in the disconnected state permanently. The Console is smart enough to retry every 20 seconds with a new SignalR connection object.
-
 
