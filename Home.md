@@ -1,7 +1,18 @@
 This wiki service both the development and the usage of TraceHub.
 
-[Use Trace Hub](UseTraceHub)
+## [Use Trace Hub](UseTraceHub)
 
-[Development](Development)
+## [Development](Development)
 
-[Screenshots](Screenshots)
+## [Screenshots](Screenshots)
+
+
+## Deployments
+
+TraceHub utilizes System.Diagnostics of .NET Framework and SignalR for transporting traces from sources to trace observers.
+
+![Deploy TraceHub components](https://github.com/zijianhuang/TraceHub/blob/gh-pages/images/TraceHubDeployment.PNG)
+
+And you can integrate TraceHub.Core into one of your existing ASP.NET Web applications, so the application could become your custom TraceHub.
+
+![Custom TraceHub](https://github.com/zijianhuang/TraceHub/blob/gh-pages/images/TraceHubCoreDeployment.PNG)
