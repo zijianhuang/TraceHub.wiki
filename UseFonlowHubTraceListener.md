@@ -53,3 +53,7 @@ The beauty of using a trace listener injected through app.config is, the trace l
 ### Connection lost with Trace Hub
 
 By default, the SignalR connection object in HubTraceListener will retry up to 7 times to reconnect. If all retries failed, the connection object will be in the disconnected state permanently. HubListener is smart enough to retry every 20 seconds with a new SignalR connection object.
+
+### What if the program crashed before being able to upload traces?
+
+Surely the in-process buffer of traces will be lost. It is reasonable to additionally have a file base trace listener like RollingFileTraceListener to keep a copy if the logging is critical for diagnosing. And a pending issue is created in the roadmap of TraceHub for retrieving log files without using logon to server or using FTP.
