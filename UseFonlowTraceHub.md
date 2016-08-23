@@ -13,9 +13,9 @@ While TraceHub is heavily utilizing SignalR, the Security of SignalR is governed
 ```
 
 ## Database
-By default, TraceHub is using ASP.NET Identity 2, since the Web service was developed on top of ASP.NET Web API. Officially TraceHub supports MS SQL and MySql/MariaDB, while you should be able to change Web.config to support SQL Express, SQL Compact.
+By default, TraceHub is using ASP.NET Identity 2, since the Web service was developed on top of ASP.NET Web API and MVC. Officially TraceHub supports MS SQL and MySql/MariaDB through Entity Framework, while you should be able to change Web.config to support SQL Express, SQL Compact without modifying source codes.
 
-If you like to use existing Identity database shared by multiple applications, you just need to add a new role called “API” to table aspnetroles, and then add a user with this role.
+If you like to use existing Identity database shared by multiple applications, you just need to add a new role called “API” to table aspnetroles, and then add a user with this role. Please note, role name is case sensitive.
 
 **Remarks:**
 
@@ -23,7 +23,7 @@ In version 2 or up, more authentication mechanisms may be added so the ASP.NET I
 
 ## Deployment
 
-1. Ensure .NET Framework 4.5 is available.
+1. Ensure .NET Framework 4.5 or above is available.
 2. Create a Website called MyTraceHub for example.
 3. Ensure ASP.NET Identity 2 database is available, and at least [one user of role "API" is created](CreateApiUsers).
 4. Modify connection string definition in Web.config named "DefaultConnection".
