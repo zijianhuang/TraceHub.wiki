@@ -2,7 +2,11 @@
 
 Fonlow.HubTraceListener is derived from Essential.Diagnostics.TraceListenerBase, thus it inherits [all good features of structured diagnostic logging](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter&referringTitle=RollingFileTraceListener). The formatted trace messages will be sent to Trace Hub, and then will be displayed in the Web UI or the TraceHub Console.
 
-**Requirements:**
+If you are building a program, you may use NuGet package [Fonlow.HubTraceListener](https://www.nuget.org/packages/Fonlow.HubTraceListener/).
+
+If you want existing .NET applications to upload traces to TraceHub, just copy the list of files below to the program directory.
+
+**File List:**
 * .NET Framework 4.5
 * Fonlow.HubTraceListener.dll
 * Fonlow.TraceHub.Common
@@ -37,7 +41,7 @@ To enable your .NET service applications to write traces to Trace Hub, after cop
 In addition to attributes of Essential.Diagnostics.TraceListenerBase, here's a list of additional attributes:
 
 1. hubUrl: The URL of your Trace Hub Web service.
-2. apiUser: A user associated with role "API" in the authentication of Trace Hub.
+2. apiUser: A user associated with role "API" in the authentication of Trace Hub. For TraceHub Slim or alike, the apiUser must be "anonymous".
 3. apiPassword: Password of apiUser.
 4. apiKey: Not yet used. The support for API key will be implemented soon.
 5. instanceId: Your custom identification for an instance of the service. This is optional, since ApplicationName could be good enough if you don't have multiple instances of the same service.
