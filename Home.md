@@ -1,4 +1,4 @@
-This wiki service both the development and the usage of TraceHub.
+This wiki serves for both the development and the usage of TraceHub.
 
 ## [Use Trace Hub](UseTraceHub)
 
