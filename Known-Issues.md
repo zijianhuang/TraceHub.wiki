@@ -18,7 +18,15 @@ Firefox could not display trace messages from Trace.
 
 ### Solutions or Workarounds 
 
-This might be fixed in the future. Currently you may use Chrome, Internet Explorer and Safari etc. And Chrome is recommended.
+This might be fixed in the future. Currently you may use Chrome, Internet Explorer and Safari etc. And Chrome is recommended, because its net access and HTML rendering are fastest.
+
+## Internet Explorer in Windows Server 2012 with high security level of Internet Options could not display trace messages
+
+By default, the level is high, and there's no simple way to adjust it, nor it is worthy to decrease the level.
+
+### Solutions or Workarounds 
+
+Add the TraceHub Website to Trusted sites of the Security tab.
 
 ## Browser stops displaying new traces after the device or the browser wakes up
 
