@@ -16,6 +16,10 @@ The typical settings of Trace Hub Slim is like this:
 
 To restrict client accesses to TraceHub, you may refer to [IP Security of IIS](https://www.iis.net/configreference/system.webserver/security/ipsecurity). Obviously the IP addresses defined by IP Security of IIS should cover what defined in loggingHub_AllowedIpAddresses, otherwise, no transportation of SignalR could be established in the first place.
 
+**Hints:**
+
+If you don't defined loggingHub_AllowedIpAddresses, all client connections accepted by the Web server will be able to upload trace messages.
+
 ## Client Settings
 
 ### HubTraceListener
