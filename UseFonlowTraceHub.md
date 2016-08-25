@@ -34,3 +34,12 @@ The steps described here is quite rough, however, presuming you have done deploy
 ## Write Trace to TraceHub
 
 The preferred way is to [Use Fonlow.HubTraceListener](UseFonlowHubTraceListener) by your service applications.
+
+## Trace Display Format
+
+By default, the Web page displays 4 columns:
+
+1. Trace event type.
+2. Event time. The Web page displays event time in local timezone of the computing device. In PC, mouse hovering the time cell will result in displaying event time UTC.
+3. Origin of the event. This is value of the instanceId attribute of the HubTraceListener config.
+4. Trace message. This is formatted by HubTraceListener according to [the template attribute](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter). Therefore, generally in the template attribute you don't need to include EventType, and one of the time parameters. 
