@@ -24,6 +24,8 @@ This might be fixed in the future. Currently you may use Chrome, Internet Explor
 
 If the PC or the devices had run into sleep and then woke up, the browser won't display new traces.
 
+In iPad or iPhone, a browser may stop displaying new traces after you switching to other apps.
+
 ### Solutions or Workarounds 
 
 Just reload or refresh the Web page, things will then be fine.
