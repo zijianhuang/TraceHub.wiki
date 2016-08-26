@@ -50,6 +50,8 @@ In addition to attributes of Essential.Diagnostics.TraceListenerBase, here's a l
 
 The template attribute is an addition to derived classes of Essential.Diagnostics.TraceListenerBase, not available in derived classes of System.Diagnostics.
 
+If you don't define a template attribute, the default one may be like "{TimeUTC} [{ThreadId}] {EventType} {Source} {Id}: {Message}", depending on each implementation of the TraceListenerBase derived classes. However, such formatted message may be looking redundant because TraceHub and TraceHub Console will display time and event type in addition to the formatted message from the source applications.
+
 Among all the [available parameters of template](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter), the follow parameters should not be included in the formatting of the trace message:
 * DateTime
 * LocalDateTime
@@ -58,6 +60,8 @@ Among all the [available parameters of template](http://essentialdiagnostics.cod
 * Source
 
 HubTraceListener will upload [these info in a DTO](https://github.com/zijianhuang/TraceHub/blob/master/Fonlow.Web.Logging.Common/TraceMessage.cs) to TraceHub. 
+
+Nevertheless, if you would inject other derived classes of Essential.Diagnostics.TraceListenerBase such as RollingFileTraceListener to your service appplications, please feel free to use whatever parameters available for the template attribute.
 
 ## Extending TraceHub
 
