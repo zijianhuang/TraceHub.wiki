@@ -1,6 +1,6 @@
 # Use Trace Hub
 
-Currently Trace Hub is distributed in source code, and you are expected to download the source code, build it, and adjust the config and then deploy for your own use. This wiki provides some basic guidelines with the following presumptions:
+Currently Trace Hub is distributed in source code, and you are expected to download the source code, build it, and adjust the config and then deploy for your own use. And generally the HEAD of the trunk is good enough for production, though you may also download one of the latest tags stating certain versions to ensure a stable version. This wiki provides some basic guidelines with the following presumptions:
 
 1. You are already proficient in developing service applications based on ASP.NET and WCF etc.
 2. You have been deploying Web applications to IIS or other self-hosted solutions.
