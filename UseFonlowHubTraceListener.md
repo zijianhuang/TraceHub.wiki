@@ -1,6 +1,6 @@
 # Use Fonlow.HubTraceListener
 
-Fonlow.HubTraceListener is derived from Essential.Diagnostics.TraceListenerBase, thus it inherits [all good features of structured diagnostic logging](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter&referringTitle=RollingFileTraceListener). The formatted trace messages will be sent to Trace Hub, and then will be displayed in the Web UI or the TraceHub Console.
+Fonlow.HubTraceListener is derived from Essential.Diagnostics.TraceListenerBase, thus it inherits [all good features of structured diagnostic logging](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter). The formatted trace messages will be sent to Trace Hub along with [other structured info](https://github.com/zijianhuang/TraceHub/blob/master/Fonlow.Web.Logging.Common/TraceMessage.cs), and then will be displayed in the Web UI or the TraceHub Console.
 
 If you are building a program, you may use NuGet package [Fonlow.HubTraceListener](https://www.nuget.org/packages/Fonlow.HubTraceListener/).
 
@@ -40,11 +40,39 @@ To enable your .NET service applications to write traces to Trace Hub, after cop
 
 In addition to attributes of Essential.Diagnostics.TraceListenerBase, here's a list of additional attributes:
 
-1. hubUrl: The URL of your Trace Hub Web service.
+1. hubUrl: The URL of your TraceHub Web service.
 2. apiUser: A user associated with role "API" in the authentication of Trace Hub. For TraceHub Slim or alike, the apiUser must be "anonymous".
-3. apiPassword: Password of apiUser.
+3. apiPassword: Password of apiUser. And this is not used with TraceHub Slim.
 4. apiKey: Not yet used. The support for API key will be implemented soon.
 5. instanceId: Your custom identification for an instance of the service. This is optional, since ApplicationName could be good enough if you don't have multiple instances of the same service.
+
+## The Template Attribute
+
+The template attribute is an addition to derived classes of Essential.Diagnostics.TraceListenerBase, not available in derived classes of System.Diagnostics.
+
+Among all the [available parameters of template](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter), the follow parameters should not be included in the formatting of the trace message:
+* DateTime
+* LocalDateTime
+* EventType
+* Id
+* Source
+
+HubTraceListener will upload [these info in a DTO](https://github.com/zijianhuang/TraceHub/blob/master/Fonlow.Web.Logging.Common/TraceMessage.cs) to TraceHub. 
+
+## Extending TraceHub
+
+While TraceHub is designed not to persist traces, however is designed to interface with trace listeners which may persist traces.
+
+TraceHub will typically display EventType, Local Time / UTC Time and Origin (InstanceId) in the Web page. 
+
+TraceHub Console will display a trace line as "{Source} {EventType}: {Id}: {DateTimeUTC} [Origin]: {Message}".
+
+Derived classes of System.Diagnostics.TraceListener will typically emit formatted message like "{Source} {EventType}: {Id}: {Message}". And the message reformatted by TraceHub Console is like "{DateTimeUTC} [Origin]: {Message}". So when you inject a trace listener to TraceHub Console, the listener will typically emit "{Source} {EventType}: {Id}: {DateTimeUTC} [Origin]: {Message}".
+
+**Remarks:**
+
+When you inject a derived class of Essential.Diagnostics.TraceListenerBase into TraceHub Console, you shall not define the template attribute. Generally the formatting of structural info of trace should be defined in the template attribute of HubTraceListener injected to the source applications.
+
 
 ## Troubleshooting
 
