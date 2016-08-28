@@ -2,7 +2,7 @@
 
 TraceHubConsole.exe is a Windows console application that listens to TraceHub which will push trace messages to client programs. 
 
-While TraceHub has it own Web UI to display trace messages in Web browsers, some people might prefer to see trace messages constantly scrolling up. 
+While TraceHub has it own Web UI to display trace messages in Web browsers, some people might prefer to see trace messages constantly scrolling up in a console window. 
 
 ## File List
 * .NET Framework 4.5 or above
@@ -52,6 +52,16 @@ If you happen to use some of the trace listeners of Essential.Diagnostics, you s
 ```
 
 Most of the [Template Parameters](http://essentialdiagnostics.codeplex.com/wikipage?title=TraceFormatter&referringTitle=RollingFileTraceListener) of the trace listener shouldn't be used, since they are of local process data of the Console. If you do want to get those data of the event sources of distributed services, you should apply these Template Parameters in the definition of the HubTraceListener injected in each service instance, so the information will be included in the trace messages being sent to Trace Hub.
+
+**Hints:**
+
+By default, the Console re-formats the trace message from the original sources as:
+`DateTimeUTC [Origin] TraceMessageFromOrigin`
+
+A template of an Essential.Diagnostics trace listener like `"{EventType}: {Message}"` will give you:
+`EventType: DateTimeUTC [Origin] TraceMessageFromOrigin`
+
+If you don't define a template, the default template for trace listeners of System.Diagnostics and Essential.Diagnostics could be: `{Source} {EventType}: {Id} : {Message}`, thus you will be getting formatted message as `Source EventType: Id: DateTimeUTC [Origin] TraceMessageFromOrigin` 
 
 **Remarks**
 
