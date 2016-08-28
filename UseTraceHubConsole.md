@@ -1,6 +1,8 @@
 # Use Trace Hub Console
 
-TraceHubConsole.exe is a Windows console application that listens to TraceHub which will push trace messages to client programs. While TraceHub has it own Web UI to display trace messages in Web browsers, some people might prefer to see trace messages constantly scrolling up. If you have used ConsoleTraceListener of System.Diagnostics or ColoredConsoleTraceListener of Essential Diagnostics, you may prefer to view trace messages from various distributed services in a console window. In fact, current Trace Hub Console is utilizing ColoredConsoleTraceListener to display trace messages from Trace Hub.
+TraceHubConsole.exe is a Windows console application that listens to TraceHub which will push trace messages to client programs. 
+
+While TraceHub has it own Web UI to display trace messages in Web browsers, some people might prefer to see trace messages constantly scrolling up. 
 
 ## File List
 * .NET Framework 4.5 or above
@@ -22,9 +24,13 @@ There are 2 ways to define the URL of TraceHub, defining in TraceHubConsole.exe.
   </appSettings>
 ```
 
-if these keys are missing in the config file, the program at startup will ask you to input in command line.
+If these keys are missing in the config file, the program at startup will ask you to input in command line. For TraceHub Slim, the value of loggingHub_Username should be "anonymous".
 
 ## Advanced Usages
+
+You can inject respective trace listeners to the Console to persist traces in text files or a database or further process traces from distributed services.
+
+If you have used ConsoleTraceListener of System.Diagnostics or ColoredConsoleTraceListener of Essential Diagnostics, you may prefer to view trace messages from various distributed services in a console window. In fact, current Trace Hub Console is utilizing ColoredConsoleTraceListener to display trace messages from Trace Hub.
 
 Both Trace Hub web service and TraceHub Console do not persist trace messages, by design. If you want to persist trace messages, you may inject appropriate trace listeners. Among [trace listeners listed in Essential Diagnostics](https://essentialdiagnostics.codeplex.com/wikipage?title=Listeners&referringTitle=Home), here's a list of candidates:
 
