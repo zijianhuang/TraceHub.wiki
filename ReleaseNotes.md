@@ -1,6 +1,6 @@
 # Release Notes
 
-The branching strategy of this project is Trunk based development. And the HEAD is generally good enough for production, while you may pick one of the release tags to build for your own uses.
+The branching strategy of this project is Trunk based development. And the HEAD is generally good enough for production, while you may pick one of the release tags to build for your own uses. Most of the frequent changes/fixes/improvements since version 1 are done at the Web UI level upon HTML, CSS and JavaScript scripts, while the binary files remain relatively stable.
 
 ### HEAD
 
