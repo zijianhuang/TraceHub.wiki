@@ -18,7 +18,7 @@ To restrict client accesses to TraceHub, you may refer to [IP Security of IIS](h
 
 **Hints:**
 
-If you don't defined loggingHub_AllowedIpAddresses, all client connections accepted by the Web server will be able to upload trace messages.
+If you don't defined loggingHub_AllowedIpAddresses, all client connections accepted by the Web server will be able to upload trace messages. The demo Website http://tracehubslim.fonlow.com utilizing loggingHub_AllowedIpAddresses allows only connections from the same zone of fonlow.com to upload traces, while allowing people around the world to see the demo traces pushed every 1 second.
 
 ## Client Settings
 
