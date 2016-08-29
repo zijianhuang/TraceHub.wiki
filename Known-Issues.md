@@ -12,14 +12,6 @@ According to this article https://blogs.msdn.microsoft.com/pfxteam/2012/05/08/co
 
 However, after all, such memory build up won't really consume a lot memory, since 100,000 traces buffered may consume 20 MB, and a capacity of the queue is set to 100,000. If the TraceHub is unavailable for long time and the application keep running, when the capacity is reached, no more trace could be buffered.
 
-## Firefox won't display traces
-
-Firefox could not display trace messages from Trace. 
-
-### Solutions or Workarounds 
-
-This might be fixed in the future. Currently you may use Chrome, Internet Explorer and Safari etc. And Chrome is recommended, because its net access and HTML rendering are fastest.
-
 ## Internet Explorer in Windows Server 2012 with high security level of Internet Options could not display trace messages
 
 By default, the level is high, and there's no simple way to adjust it, nor it is worthy to decrease the level.
