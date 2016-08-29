@@ -5,6 +5,7 @@ The branching strategy of this project is Trunk based development. And the HEAD 
 ### HEAD
 
 * In Web UI, checkbox by default checked is to always stay with trace messages at the bottom of the Web page, which are the latest. 
+* Fixed a bug that prevented the js scripts from running properly in Firefox.
 
 ### Version 1.1
 For all products
