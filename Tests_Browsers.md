@@ -1,13 +1,12 @@
 # Browser Tests
 
-It is currently known that Firefox does not display the trace messages pushed from Trace Hub.
-
 The following browsers work well with Trace Hub.
 
 **Windows**
 
 * Google Chrome
 * Microsoft Internet Explorer
+* Mozilla Firefox
 
 **iPad iOS**
 
