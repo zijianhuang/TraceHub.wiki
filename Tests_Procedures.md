@@ -21,3 +21,14 @@ This is to ensure TraceHub is communicating with clients fast enough even if the
 2 TraceHub instances are hosted in a Windows Server 2012 VM located in US East Coast, while the client tests are done in Australia. 
 
 Batch file CopyForCloudDev.bat is for deploying respective images configured to talking to TraceHub hosted in the Cloud.
+
+## Checklist
+
+### Upload traces from IP addresses not allowed
+
+The allowed addresses is defined in Web.config. Use TestTraceListener.exe to upload a trace from a machine not in the ranges. An error message should appear in the Webpage:
+message = $"Client calls are restricted, but this address {ipAddress} tries to call."
+Trace name = "TraceHub"
+
+
+
