@@ -10,7 +10,7 @@ The deliverables of TraceHub make use of the following open source software pack
 * [Essential.Diagnostics](https://essentialdiagnostics.codeplex.com/)
 * [IPAddressRange Class Library](https://github.com/jsakamoto/ipaddressrange)
 
-Additionally the development of TraceHub make use of the following open source software packages and codes:
+Additionally the development of TraceHub makes use of the following open source software packages and codes:
 
 * [xUnit.net](https://github.com/xunit/xunit/)
 * [XMLPreprocess](https://xmlpreprocess.codeplex.com/)
