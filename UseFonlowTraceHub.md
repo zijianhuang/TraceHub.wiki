@@ -1,6 +1,6 @@
 # Use Fonlow.TraceHub
 
-This is an ASP.NET Web API project, and currently the auth is utilizing ASP.NET Identity 2. You have a choice to use the existing auth system, or the one coming with this project. Because by the nature of TraceHub, there will probably just a few technical users would be using it. To make things simple, using the Identity system coming with this project could be a good choice.
+This is an ASP.NET MVC / Web API project, and currently the auth is utilizing ASP.NET Identity 2. You have a choice to use the existing auth system, or the one coming with this project. Because by the nature of TraceHub, there will probably just a few technical users would be using it. To make things simple, using the Identity system coming with this project could be a good choice.
 
 ## Security
 
