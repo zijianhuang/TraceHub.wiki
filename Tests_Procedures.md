@@ -30,5 +30,7 @@ The allowed addresses is defined in Web.config. Use TestTraceListener.exe to upl
 message = $"Client calls are restricted, but this address {ipAddress} tries to call."
 Trace name = "TraceHub"
 
+### When HubTraceListener upload the first trace, it should also report its clientType.
 
+The report with source="TraceHub" may be appearing before or after the first trace message in the Web page.
 
