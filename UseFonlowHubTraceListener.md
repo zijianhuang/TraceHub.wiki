@@ -46,6 +46,10 @@ In addition to attributes of Essential.Diagnostics.TraceListenerBase, here's a l
 4. apiKey: Not yet used. The support for API key will be implemented soon.
 5. instanceId: Your custom identification for an instance of the service. This is optional, since ApplicationName could be good enough if you don't have multiple instances of the same service.
 
+**Remarks:**
+
+HubConnection is working lazy with TraceHub, that is, only when the listener sends the first trace message to TraceHub, the connection is established. Thus, in TraceHub Web UI, when you press the Clients button, you may not see see the existence of the listener if the listener had never send a trace message since TraceHub is started. This is by design, since TraceHub is not a system monitor like Microsoft AI.
+
 ## The Template Attribute
 
 The template attribute is an addition to derived classes of Essential.Diagnostics.TraceListenerBase, not available in derived classes of System.Diagnostics.
