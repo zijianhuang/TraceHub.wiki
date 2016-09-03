@@ -32,8 +32,34 @@ Just reload or refresh the Web page, things will then be fine.
 
 And this may not need to be fixed, since in many scenarios, this is desired by users.
 
-# Known Browser Issues
+# Known Browser/JS Issues
 
 ## In Firefox's development mode, the F12 Console reports "no element found" 
 
 According to https://bugzilla.mozilla.org/show_bug.cgi?id=884693, this is a bug in FF, but no affecting the correct running of AJAX. Apparently the problem still exists in FF v 48.0.2. IE and Chrome won't make similar complains.
+
+## All browsers reports "Synchronous XMLHttpRequest on the main thread is deprecated"
+
+Synchronous XMLHttpRequest on the main thread is deprecated because of its detrimental effects to the end user's experience. For more help http://xhr.spec.whatwg.org/1jquery-3.1.0.min.js:4:15668
+
+According to this
+http://stackoverflow.com/questions/28322636/synchronous-xmlhttprequest-warning-and-script, this is nothing significant so far. And in jQuery lib, there's still such block, probably causing this warning.
+
+```javascript
+jQuery._evalUrl = function( url ) {
+	return jQuery.ajax( {
+		url: url,
+
+		// Make this explicit, since user can override this through ajaxSetup (#11264)
+		type: "GET",
+		dataType: "script",
+		cache: true,
+		async: false,
+		global: false,
+		"throws": true
+	} );
+};
+
+```
+
+
