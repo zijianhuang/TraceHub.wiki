@@ -31,3 +31,9 @@ In iPad or iPhone, a browser may stop displaying new traces after you switching 
 Just reload or refresh the Web page, things will then be fine.
 
 And this may not need to be fixed, since in many scenarios, this is desired by users.
+
+# Known Browser Issues
+
+## In Firefox's development mode, the F12 Console reports "no element found" 
+
+According to https://bugzilla.mozilla.org/show_bug.cgi?id=884693, this is a bug in FF, but no affecting the correct running of AJAX. Apparently the problem still exists in FF v 48.0.2. IE and Chrome won't make similar complains.
