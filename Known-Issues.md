@@ -32,6 +32,19 @@ Just reload or refresh the Web page, things will then be fine.
 
 And this may not need to be fixed, since in many scenarios, this is desired by users.
 
+## A client such as a HubTraceListener instance is still showing up in the Clients list after the client is shut down.
+
+SignalR will keep the reference to the client for around 30 seconds if the client is shutdown without calling stop. Then SignalR will disconnect "officially" from the client, and the client won't appear in the list. Both HubTraceListner and TraceHub Console have the following codes:
+```csharp
+AppDomain.CurrentDomain.ProcessExit += (sender, e) =>
+{
+        hubConnection.Dispose();//but this won't be called if the process is terminated disgracefully.
+};
+```
+
+So if the host process is terminated gracefully, TraceHub will get notification of "stop> immediately. Otherwise, the 30 second timeout will be in play.
+
+
 # Known Browser/JS Issues
 
 ## In Firefox's development mode, the F12 Console reports "no element found" 
