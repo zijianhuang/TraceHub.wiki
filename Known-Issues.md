@@ -38,7 +38,7 @@ SignalR will keep the reference to the client for around 30 seconds if the clien
 ```csharp
 AppDomain.CurrentDomain.ProcessExit += (sender, e) =>
 {
-        hubConnection.Dispose();//but this won't be called if the process is terminated disgracefully.
+        hubConnection.Dispose();
 };
 ```
 
