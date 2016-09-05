@@ -26,6 +26,7 @@ If you like to use existing Identity database shared by multiple applications, y
 4. Modify connection string definition in Web.config named "DefaultConnection".
  
 **Remarks:**
+
 The steps described here is quite rough, however, presuming you have done deployments of ASP.NET MVC/Web API and WCF many times. In ASP.NET MVC / Web API, the usages of security and database are configurable. Generally it should be easy to integrate TraceHub MVC with your existing auth server and Identity 2 database, provided your existing architectural designs respect AuthorizeAttribute classes in various ASP.NET namespaces.
 
 ## Write Trace to TraceHub
