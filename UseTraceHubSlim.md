@@ -1,6 +1,6 @@
-# Trace Hub Slim
+# TraceHub Slim
 
-Trace Hub Slim is obviously a slim version of Trace Hub, containing only 1 Web page, and no built-in authentication. If you are developing some intranet applications, and you are sure that the trace messages won't contain sensitive information, you might be interested in using Trace Hub Slim. And you may even restricted access through whitelisted IP addresses, as long as you can trust all the service applications in the trusted zones.
+Trace Hub Slim is obviously a slim version of TraceHub MVC, containing only 1 Web page, and no built-in authentication, however, with all essential functions of TraceHub MVC. If you are developing some intranet applications, and you are sure that the trace messages won't contain sensitive information, you might be interested in using Trace Hub Slim. And you may even restricted access through whitelisted IP addresses, as long as you can trust all the service applications in the trusted zones.
 
 ## Server Settings
 
@@ -24,6 +24,8 @@ If you don't define loggingHub_AllowedIpAddresses, all client connections accept
 
 The values defined in loggingHub_AllowedIpAddresses must be in correct formats, otherwise, TraceHub will throw a FormatException and quit abnormally. This is by design, so you must ensure the correctness of the formats of IP addresses.
 
+The Clients button is available on when the browser client is authenticated or within the range of what defined in loggingHub_AllowedIpAddresses.
+
 ## Client Settings
 
 ### HubTraceListener
@@ -32,4 +34,4 @@ In app.config of the application using HubTraceListener, you just need to set th
 
 ### TraceHub Console
 
-in Fonlow.TraceHubConsole.exe.config, set **loggingHub_Username** as "anonymous", the Console could receive traces pushed from the Hub.
+In Fonlow.TraceHubConsole.exe.config, set **loggingHub_Username** as "anonymous", the Console could receive traces pushed from the Hub.
