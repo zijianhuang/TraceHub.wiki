@@ -1,4 +1,4 @@
-# Use Trace Hub
+# Use TraceHub
 
 Currently Trace Hub is distributed in source code, and you are expected to download the source code, build it, and adjust the config and then deploy for your own use. And generally the HEAD of the trunk is good enough for production, though you may also download one of the latest tags stating certain versions to ensure a stable version. This wiki provides some basic guidelines with the following presumptions:
 
@@ -13,8 +13,8 @@ Optionally, if you have ever used the the following components, you will find it
 
 Please following these links to build, deploy and use.
 
-## [Use Fonlow.TraceHub](UseFonlowTraceHub)
+## [Use TraceHub MVC](UseFonlowTraceHub)
 ## [Use Fonlow.HubTraceListener](UseFonlowHubTraceListener)
 ## [Use TraceHub Console](UseTraceHubConsole)
-## [Use Fonlow.TraceHubSlim](UseTraceHubSlim)
+## [Use TraceHub Slim](UseTraceHubSlim)
 ## [Make Your Own TraceHub](MakeCustomTraceHub)
