@@ -18,3 +18,4 @@ Please following these links to build, deploy and use.
 ## [Use TraceHub Console](UseTraceHubConsole)
 ## [Use TraceHub Slim](UseTraceHubSlim)
 ## [Make Your Own TraceHub](MakeCustomTraceHub)
+## [TraceHub Config Explained](TraceHubConfigExplained)
