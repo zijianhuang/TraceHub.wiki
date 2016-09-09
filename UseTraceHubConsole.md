@@ -2,7 +2,7 @@
 
 TraceHubConsole.exe is a Windows console application that listens to TraceHub which will push trace messages to client programs. 
 
-While TraceHub has it own Web UI to display trace messages in Web browsers, some people might prefer to see trace messages constantly scrolling up in a console window. 
+While TraceHub MVC/Slim has its own Web UI to display trace messages in Web browsers, some people might prefer to see trace messages constantly scrolling up in a console window. 
 
 ## File List
 * .NET Framework 4.5 or above
@@ -34,13 +34,14 @@ If you have used ConsoleTraceListener of System.Diagnostics or ColoredConsoleTra
 
 Both Trace Hub web service and TraceHub Console do not persist trace messages, by design. If you want to persist trace messages, you may inject appropriate trace listeners. Among [trace listeners listed in Essential Diagnostics](https://essentialdiagnostics.codeplex.com/wikipage?title=Listeners&referringTitle=Home), here's a list of candidates:
 
-* FileLogTraceListener
-* FlatFileTraceListener
-* RollingFileTraceListener
-* RollingXmlTraceListener
-* SqlDatabaseTraceListener
-* TextWriterTraceListener
-* XmlWriterTraceListener
+* [RollingFileTraceListener](https://essentialdiagnostics.codeplex.com/wikipage?title=RollingFileTraceListener)
+* [RollingXmlTraceListener](https://essentialdiagnostics.codeplex.com/wikipage?title=RollingXmlTraceListener)
+* [SqlDatabaseTraceListener](https://essentialdiagnostics.codeplex.com/wikipage?title=SqlDatabaseTraceListener)
+* [BufferedEmailTraceListener](https://essentialdiagnostics.codeplex.com/wikipage?title=BufferedEmailTraceListener)
+* [EmailTraceListener](https://essentialdiagnostics.codeplex.com/wikipage?title=EmailTraceListener)
+* [ElasticSearchTraceListener](https://github.com/amccool/ElasticSearch.Diagnostics)
+* [AWS DynamoDB TraceListener](https://github.com/aws/aws-dotnet-trace-listener/)
+* [DiagnosticMonitorTraceListener](https://azure.microsoft.com/en-us/documentation/articles/cloud-services-dotnet-diagnostics-trace-flow/)
 * Your custom trace listeners
 
 Please note, the traces were happening in the distributed services elsewhere, not within the running process of TraceHub Console, thus the information stored in the EventCache objects of the trace listeners is not of our concern, and we just want to display or persist messages received from Trace Hub.
