@@ -25,7 +25,7 @@ The branching strategy of this project is Trunk based, while feature branches ma
 
 ## [Release Notes - TraceHub Slim](Release Notes - TraceHub Slim)
 
-Release Notes after version 1.1.1 will got to the release notes of each product.
+**Release Notes after version 1.1.1 will go to the release notes of each product.**
 
 ### Version 1.1.1
 
