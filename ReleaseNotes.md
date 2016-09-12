@@ -4,10 +4,9 @@ The branching strategy of this project is Trunk based, while feature branches ma
 
 ### HEAD
 
-* loggingHub_AllowedIpAddresses of appSettings supports IP address ranges and subnet.
-* Clicking on the origin button will toggle the view of trace message from HTML span to HTML pre so line breaks in trace messages could be displayed.
-* Add a Clients button to display info of SignalR clients, and the info is displayed as a trace message.
-* Support more app settings as described in this example: 
+* In the Web UI of TraceHub MVC/Slim, clicking on the origin button will toggle the view of trace message from HTML span to HTML pre so line breaks in trace messages could be displayed.
+* In the Web UI of TraceHub MVC/Slim, add a Clients button to display info of SignalR clients, and the info is displayed as a trace message.
+* In TraceHub MVC/Slim, support more app settings as described in this example: 
 ```xml
   <appSettings>
     <!--Whether some advanced functions like the Clients button will be shown in the nav bar of the Web page.-->
@@ -16,15 +15,17 @@ The branching strategy of this project is Trunk based, while feature branches ma
     <add key="loggingHub_ClientBufferSize" value="10"/>
   </appSettings>
 ```
-* 
+* In TraceHub.Core, use Priority Queue to ensure traces from different nodes with different latency to TraceHub will be pushed to clients in right order by the time stamp, as long as the latency won't exceed 1 second, presuming the clocks of these nodes are synchronized with a time server.
 
-[Release Notes - HubTraceListener](Release Notes - HubTraceListener)
+## [Release Notes - HubTraceListener](Release Notes - HubTraceListener)
 
-[Release Notes - TraceHub.Core](Release Notes - TraceHub.Core)  
+## [Release Notes - TraceHub.Core](Release Notes - TraceHub.Core)  
 
-[Release Notes - TraceHub MVC](Release Notes - TraceHub MVC)
+## [Release Notes - TraceHub MVC](Release Notes - TraceHub MVC)
 
-[Release Notes - TraceHub Slim](Release Notes - TraceHub Slim)
+## [Release Notes - TraceHub Slim](Release Notes - TraceHub Slim)
+
+Release Notes after version 1.1.1 will got to the release notes of each product.
 
 ### Version 1.1.1
 
