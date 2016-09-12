@@ -18,6 +18,13 @@ The branching strategy of this project is Trunk based, while feature branches ma
 ```
 * 
 
+[Release Notes - HubTraceListener](Release Notes - HubTraceListener)
+
+[Release Notes - TraceHub.Core](Release Notes - TraceHub.Core)  
+
+[Release Notes - TraceHub MVC](Release Notes - TraceHub MVC)
+
+[Release Notes - TraceHub Slim](Release Notes - TraceHub Slim)
 
 ### Version 1.1.1
 
