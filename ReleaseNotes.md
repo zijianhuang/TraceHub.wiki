@@ -12,7 +12,7 @@ The branching strategy of this project is Trunk based, while feature branches ma
     <!--Whether some advanced functions like the Clients button will be shown in the nav bar of the Web page.-->
     <add key="loggingHub_AdvancedMode" value="true"/>
     <!--Max number of traces to be displayed in the Web page in queue. The max value is 10000, and value larger than this will become 10000. The min value is 200.-->
-    <add key="loggingHub_ClientBufferSize" value="10"/>
+    <add key="loggingHub_ClientBufferSize" value="2000"/>
   </appSettings>
 ```
 * In TraceHub.Core, use Priority Queue to ensure traces from different nodes with different latency to TraceHub will be pushed to clients in right order by the time stamp, as long as the latency won't exceed 1 second, presuming the clocks of these nodes are synchronized with a time server.
