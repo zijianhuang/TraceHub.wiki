@@ -6,6 +6,7 @@
 * [UseTraceHubConsole](TraceHub Console)
 * [TraceHubConfigExplained](Config Explained)
 
+
 * [Known Issues](Known Issues)
 * [ReleaseNotes](Release Notes)
 * [Development](Development)
