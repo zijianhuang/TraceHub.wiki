@@ -12,4 +12,28 @@ The key components of TraceHub had been made NuGet packages, so you may save a f
 2. [Fonlow.TraceHub](https://www.nuget.org/packages/Fonlow.TraceHub/)
 3. [Fonlow.TraceHub.Slim](https://www.nuget.org/packages/Fonlow.TraceHub.Slim/)
 
-A few demo ASP.NET Web projects have been created at [MyTraceHub](https://github.com/tracehub/MyTraceHub), utilizing these packages.
+A few demo ASP.NET Web projects have been created at [MyTraceHub](https://github.com/tracehub/MyTraceHub), utilizing these packages. 
+
+To ensure SignalR Hub is instantiated, make sure you add a class like this one:
+
+```c#
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Microsoft.Owin;
+using Owin;
+
+[assembly: OwinStartup(typeof(MySimpleWeb.Startup))]
+
+namespace MySimpleWeb
+{
+    public partial class Startup
+    {
+        public void Configuration(IAppBuilder app)
+        {
+            app.MapSignalR();
+        }
+    }
+}
+
+```
