@@ -47,3 +47,9 @@ Example:
 ```
 
 To restrict client accesses to TraceHub, you may refer to [IP Security of IIS](https://www.iis.net/configreference/system.webserver/security/ipsecurity). Obviously the IP addresses defined by IP Security of IIS should cover what defined in loggingHub_AllowedIpAddresses, otherwise, no transportation of SignalR could be established in the first place.
+
+### loggingHub_DirectWrite
+
+By default, TraceHub will buffer trace messages from multiple origins (servers) for 1 second in a Priority Queue, presuming that all server nodes have the clocks synchronized and the latency is no more than 1 second. This will ensure trace messages arrive at the client side in time stamp order. However, if there's only one service to check, or traces are not so frequent, or whether traces arrive to clients at absolutely precise time stamp order is not a concern, then having a one second buffer with the PriorityQueue may not be so worthy.
+
+When this setting is true, TraceHub will deliver the trace message to clients immediately after receiving. 
