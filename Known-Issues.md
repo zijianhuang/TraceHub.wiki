@@ -22,10 +22,13 @@ Add the TraceHub Website to Trusted sites of the Security tab.
 
 ## Browser does not display new traces after the device or the browser wakes up for up to 20 seconds
 
-When the PC or the devices had run into sleep, the connection with the TraceHub server is obviously terminated. After waking up, TraceHub client in the browser may try to reconnect after 20 seconds. 
+When the PC or the devices had run into sleep/standby/hibernation, the connection with the TraceHub server is obviously terminated. After waking up, TraceHub client in the browser may try to reconnect after 20 seconds. 
 
 In Apple iPad or Android devices, if the browser app is deactivated after switching to the other app, the connection is also terminated. TraceHub client in the browser behaves the same, and tries to reconnect after 20 seconds.
 
+**Hints:**
+
+TraceHub Console has similar behaviors.
 
 ## A client such as a HubTraceListener instance is still showing up in the Clients list after the client is shut down.
 
