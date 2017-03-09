@@ -48,6 +48,17 @@ Example:
 
 To restrict client accesses to TraceHub, you may refer to [IP Security of IIS](https://www.iis.net/configreference/system.webserver/security/ipsecurity). Obviously the IP addresses defined by IP Security of IIS should cover what defined in loggingHub_AllowedIpAddresses, otherwise, no transportation of SignalR could be established in the first place.
 
+### loggingHub_AllowedIpAddressesForView
+
+This is to define IP addresses and ranges and allow clients from these IP addresses to read traces pushed by the server. This setting is generally used by TraceHub Slim.
+
+Example:
+```xml
+<add key="loggingHub_AllowedIpAddressesForView" value="12.123.223.123, 192.168.0.1-192.168.0.255, 192.168.1.0/24, 191.168.0.0/255.255.255.0"/>
+```
+
+This setting is handy if you have many sources uploading traces, but just want very few locations being able to read traces, and you want to use TraceHub Slim rather than TraceHub MVC that requires authentication.
+
 ### loggingHub_QueueInterval
 
 By default, TraceHub will buffer trace messages from multiple origins (servers) for 200 milliseconds in a Priority Queue, presuming that all server nodes have the clocks synchronized and the latency is no more than 200 milliseconds. This will ensure trace messages arrive at the client side in time stamp order. The value range is 100 - 2000.
