@@ -1,6 +1,6 @@
 # TraceHub Slim
 
-Trace Hub Slim is obviously a slim version of TraceHub MVC, containing only 1 Web page, and no built-in authentication, however, with all essential functions of TraceHub MVC. If you are developing some intranet applications, and you are sure that the trace messages won't contain sensitive information, you might be interested in using Trace Hub Slim. And you may even restricted access through whitelisted IP addresses, as long as you can trust all the service applications in the trusted zones.
+Trace Hub Slim is obviously a slim version of TraceHub MVC, containing only 1 Web page, and no built-in authentication, however, with all essential functions of TraceHub MVC. If you are developing some intranet applications, and you are sure that the trace messages won't contain sensitive information in your contexts, you might be interested in using Trace Hub Slim. And you may even restricted access through white listed IP addresses, as long as you can trust all the service applications in your trusted zones.
 
 ## Server Settings
 
@@ -12,9 +12,9 @@ The typical settings of Trace Hub Slim is like this:
   </appSettings>
 ```
 
-**loggingHub_AllowedIpAddresses** is to allow clients from these IP addresses and ranges to upload trace messages. The upload requests from other clients will then be ignored. Please note, this has nothing to do with whilelisted IP addresses of HTTP connections.
+**loggingHub_AllowedIpAddresses** is to allow clients from these IP addresses and ranges to upload trace messages. The upload requests from other clients will then be ignored. **loggingHub_AllowedIpAddressesForView** is to allow clients from these IP addresses and ranges to read trace messages pushed by the TraceHub server. Please note, this has nothing to do with white listed IP addresses of HTTP connections in IIS settings.
 
-To restrict client accesses to TraceHub, you may refer to [IP Security of IIS](https://www.iis.net/configreference/system.webserver/security/ipsecurity). Obviously the IP addresses defined by IP Security of IIS should cover what defined in loggingHub_AllowedIpAddresses, otherwise, no transportation of SignalR could be established in the first place.
+To restrict client accesses to TraceHub, you may refer to [IP Security of IIS](https://www.iis.net/configreference/system.webserver/security/ipsecurity). Obviously the IP addresses defined by IP Security of IIS should cover what defined in loggingHub_AllowedIpAddresses and loggingHub_AllowedIpAddressesForView, otherwise, no transportation of SignalR could be established in the first place.
 
 **Hints:**
 
@@ -22,7 +22,7 @@ If you don't define loggingHub_AllowedIpAddresses, all client connections accept
 
 **Remarks:**
 
-The values defined in loggingHub_AllowedIpAddresses must be in correct formats, otherwise, TraceHub will throw a FormatException and quit abnormally. This is by design, so you must ensure the correctness of the formats of IP addresses.
+The values defined in loggingHub_AllowedIpAddresses and loggingHub_AllowedIpAddressesForView must be in correct formats, otherwise, TraceHub will throw a FormatException and quit abnormally. This is by design, so you must ensure the correctness of the formats of IP addresses.
 
 The Clients button is available on when the browser client is authenticated or within the range of what defined in loggingHub_AllowedIpAddresses.
 
