@@ -1,3 +1,6 @@
+v 1.4.0
+* Support loggingHub_AllowedIpAddressesForView to define ip addresses where computers could read traces pushed by the TraceHub server.
+
 v 1.3.1
 
 * Handle InstanceId of TraceHubListener for displaying Clients info.
