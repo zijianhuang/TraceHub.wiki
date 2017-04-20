@@ -5,7 +5,7 @@
 * [HubTraceListener](UseFonlowHubTraceListener)
 * [TraceHub Console](UseTraceHubConsole)
 * [Config Explained](TraceHubConfigExplained)
-* [Known Issues](Known Issues)
+* [Known Issues](Known-Issues)
 * [Release Notes](ReleaseNotes)
 * [Development](Development)
 * [Tests](Tests)
