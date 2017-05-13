@@ -52,6 +52,8 @@ You can install TraceHub Slim in a few ways.
 1. Add appSettings for TraceHubSlim in Web.confg.
 1. Build and re-deploy your ASP.NET Web project.
 
+The URL to TraceHub Slim integrated will be something like http://MyWebsite/logging.html
+
 **SignalR startup code snippet**
  ```c#
 using Microsoft.Owin;
