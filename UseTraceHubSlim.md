@@ -35,3 +35,49 @@ In app.config of the application using HubTraceListener, you just need to set th
 ### TraceHub Console
 
 In Fonlow.TraceHubConsole.exe.config, set **loggingHub_Username** as "anonymous", the Console could receive traces pushed from the Hub.
+
+# Deployments
+
+You can install TraceHub Slim in a few ways.
+
+## Original Source
+
+1. Download or clone the TraceHub repository.
+1. Build and deploy the TraceHub Slim project.
+
+## Integrate with your existing ASP.NET Website 
+
+1. Install NuGet package Fonlow.TraceHub.Slim into your ASP.NET Web project.
+1. Add SiginalR startup code. However, if your Website has already used SignalR with similar code snippet, you probably don't need to add this.
+1. Add appSettings for TraceHubSlim in Web.confg.
+1. Build and re-deploy your ASP.NET Web project.
+
+**SignalR startup code snippet**
+ ```c#
+using Microsoft.Owin;
+using Owin;
+
+[assembly: OwinStartup(typeof(TraceHubSlimDemo.MySignalRStartup))]
+namespace TraceHubSlimDemo
+{
+    public partial class MySignalRStartup
+    {
+        public void Configuration(IAppBuilder app)
+        {
+            app.MapSignalR();
+        }
+    }
+}
+```
+
+**TraceHubSlim AppSettings**
+
+```xml
+  <appSettings>
+    <add key="loggingHub_Anonymous" value="true" />
+    <!--Whether some advanced functions like the Clients button will be shown in the nav bar of the Web page.-->
+    <add key="loggingHub_AdvancedMode" value="true" />
+    <!--Max number of traces to be displayed in the Web page in queue. The max value is 10000, and value larger than this will become 10000. The min value is 200.-->
+    <add key="loggingHub_ClientBufferSize" value="2000" />
+  </appSettings>
+```
