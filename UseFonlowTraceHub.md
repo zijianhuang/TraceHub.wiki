@@ -29,11 +29,10 @@ You can install TraceHub MVC in a few ways.
 
 ## Integrate with your existing ASP.NET Website 
 
-1. Install NuGet package Fonlow.TraceHub.MVC into your ASP.NET Web project.
-1. Add SiginalR startup code. However, if your Website has already used SignalR with similar code snippet, you probably don't need to add this.
+1. Download or clone the TraceHub repository.
+1. Modify web.config of the TraceHub MVC project and modify the connection string for pointing to your existing Identity 2 database. And make sure at least [one user of role "API" is created](CreateApiUsers).
 1. Add appSettings for TraceHubSlim in Web.confg.
-1. Build and re-deploy your ASP.NET Web project.
-1. Ensure ASP.NET Identity 2 database is available, and at least [one user of role "API" is created](CreateApiUsers).
+1. Build and deploy the TraceHub MVC project.
 
 **Remarks:**
 
