@@ -18,18 +18,28 @@ By default, TraceHub is using ASP.NET Identity 2, since the Web service was deve
 
 If you like to use existing Identity database shared by multiple applications, you just need to add a new role called “API” to table aspnetroles, and then add a user with this role. Please note, role name is case sensitive.
 
-## Deployment
+# Deployments
 
-1. Ensure .NET Framework 4.5 or above is available.
-2. Create a Website called MyTraceHub for example.
-3. Ensure ASP.NET Identity 2 database is available, and at least [one user of role "API" is created](CreateApiUsers).
-4. Modify connection string definition in Web.config named "DefaultConnection".
- 
+You can install TraceHub MVC in a few ways.
+
+## Original Source
+
+1. Download or clone the TraceHub repository.
+1. Build and deploy the TraceHub MVC project.
+
+## Integrate with your existing ASP.NET Website 
+
+1. Install NuGet package Fonlow.TraceHub.MVC into your ASP.NET Web project.
+1. Add SiginalR startup code. However, if your Website has already used SignalR with similar code snippet, you probably don't need to add this.
+1. Add appSettings for TraceHubSlim in Web.confg.
+1. Build and re-deploy your ASP.NET Web project.
+1. Ensure ASP.NET Identity 2 database is available, and at least [one user of role "API" is created](CreateApiUsers).
+
 **Remarks:**
 
 The steps described here is quite rough, however, presuming you have done deployments of ASP.NET MVC/Web API and WCF many times. In ASP.NET MVC / Web API, the usages of security and database are configurable. Generally it should be easy to integrate TraceHub MVC with your existing auth server and Identity 2 database, provided your existing architectural designs respect AuthorizeAttribute classes in various ASP.NET namespaces.
 
-## Write Trace to TraceHub
+# Write Trace to TraceHub
 
 The preferred way is to [Use Fonlow.HubTraceListener](UseFonlowHubTraceListener) by your service applications.
 
