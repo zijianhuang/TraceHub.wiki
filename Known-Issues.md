@@ -73,4 +73,6 @@ jQuery._evalUrl = function( url ) {
 
 ```
 
+## jQuery 3.1.1 not working well with SignalR
 
+So, use 3.1.0 or lower, or use 3.2.1 instead. At some stage, Visual Studio NuGet update may just tell you to update to 3.1.1, you may need to change the codes not to use jQuery 3.1.1.
