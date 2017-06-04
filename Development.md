@@ -14,7 +14,7 @@ Since SignalR wraps a few transports for 2-way communications between client and
 
 ## [Tests](Tests)
 
-## [Known Issues](Known Issues)
+## [Known Issues](Known-Issues)
 
 
 ## Roadmap
