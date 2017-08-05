@@ -1,4 +1,4 @@
-# Bobustness Tests
+# Robustness Tests
 
 TCP/IP was not designed for reliability but for robustness, because the Internet infrastructure does not cooperate. Anytime and anywhere the connections between nodes could go wrong. Since TraceHub is for developers to trace, log and diagnose, it has to be highly robust. 
 
@@ -23,6 +23,18 @@ You have TestTraceListener.exe running in machine A, and TraceHub Slim running i
 **Remarks:**
 
 It may take less than 1 second to transmit 5000 traces, so your fingers have to be lightening fast. Or, you may use a very slow VM to run TestTraceListener.exe.
+
+## Sleep and wake up
+
+You have TestTraceListener.exe running in machine A, and TraceHub Slim running in machine B. The browser and TraceHub Console running in machine C. Make sure they are all operating well.
+
+1. Put A and C into sleep.
+1. After 1 or 2 minutes, wake up C and A.
+1. Trigger some traces.
+
+**Remarks:**
+
+If you want to log all traces and had hooked a RollingFileTraceListener or alike to TraceHub Console, you should make sure the machine hosting TraceHub Console never fall into sleep. 
 
 ## Known Issues
 
