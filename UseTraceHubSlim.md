@@ -1,6 +1,6 @@
 # TraceHub Slim
 
-Trace Hub Slim is obviously a slim version of TraceHub MVC, containing only 1 Web page, and no built-in authentication, however, with all essential functions of TraceHub MVC. If you are developing some intranet applications, and you are sure that the trace messages won't contain sensitive information in your contexts, you might be interested in using Trace Hub Slim. And you may even restricted access through white listed IP addresses, as long as you can trust all the service applications in your trusted zones.
+TraceHub Slim is obviously a slim version of TraceHub MVC, containing only 1 Web page, and no built-in authentication, however, with all essential functions of TraceHub MVC. If you are developing some intranet applications, and you are sure that the trace messages won't contain sensitive information in your contexts, you might be interested in using Trace Hub Slim. And for internet accesses, you may restricted access through white listed IP addresses, as long as you can trust all the service applications in your trusted zones.
 
 # Deployments
 
@@ -10,6 +10,28 @@ You can install TraceHub Slim in a few ways.
 
 1. Download or clone the TraceHub repository.
 1. Build and deploy the TraceHub Slim project.
+
+**Remarks:**
+As you can see from index.html which contains some references to CSS/JavaScript dependencies, you may choose to use the local hosted ones or CDN ones.
+
+```html
+    <!-- #ifdef _xml_preprocess -->
+    <!--
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js" integrity="sha384-vFJXuSJphROIrBnz7yo7oB41mKfc8JzQZiCq4NCceLEaO4IHwicKwpJf9c9IpFgh" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js" integrity="sha384-alpBpkh1PFOepccYVYDB4do5UnbKysX5WZXm3XxPqe5iKTfUKjNkCk9SaVuEZflJ" crossorigin="anonymous"></script>
+    <script src="https://ajax.aspnetcdn.com/ajax/signalr/jquery.signalr-2.2.2.min.js"></script>
+    -->
+    <!-- #else -->
+    <script src="Scripts/jquery-3.2.1.min.js"></script>
+    <script src="Scripts/popper.min.js"></script>
+    <script src="Scripts/bootstrap.min.js"></script>
+    <script src="Scripts/jquery.signalr-2.2.2.min.js"></script>
+    <!-- #endif -->
+```
+
+
+
 
 ## Integrate with your existing ASP.NET Website 
 
