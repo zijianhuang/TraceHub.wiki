@@ -25,7 +25,7 @@ The branching strategy of this project is Trunk based, while feature branches ma
 
 ## [Release Notes - TraceHub Slim](Release Notes - TraceHub Slim)
 
-**Release Notes after version 1.1.1 will go to [the release notes of each product in NuGet](https://www.nuget.org/packages/Fonlow.TraceHub.Slim).**
+**Release Notes after version 1.1.1 are located at [the release notes of each product in NuGet](https://www.nuget.org/packages/Fonlow.TraceHub.Slim).**
 
 Current production releases:
 * [1.4.0](https://www.nuget.org/packages/Fonlow.TraceHub.Slim/1.4.0) with Bootstrap 3.
