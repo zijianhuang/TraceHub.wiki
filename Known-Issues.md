@@ -76,3 +76,9 @@ jQuery._evalUrl = function( url ) {
 ## jQuery 3.1.1 not working well with SignalR
 
 So, use 3.1.0 or lower, or use 3.2.1 instead. At some stage, Visual Studio NuGet update may just tell you to update to 3.1.1, you may need to change the codes not to use jQuery 3.1.1.
+
+## In iOS 9.3 of iPad, when the Trace Level dropdown list is displayed, the whole toolbar is pushed up by messages rolling up. 
+
+The toolbar is reappearing after the dropdown list is disappeared.
+
+This happens to Bootstrap v3.3.2 and Bootstrap v4 Beta 2. In iOS 10 and 11, no such problem
