@@ -11,5 +11,5 @@
 
 ## Trace Hub Slim
 
-![TraceHubSlim](https://github.com/zijianhuang/TraceHub/blob/gh-pages/images/TraceHubSlim.PNG)
+![TraceHubSlim](https://github.com/zijianhuang/TraceHub/blob/gh-pages/images/TraceHubSlim.gif)
 
