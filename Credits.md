@@ -19,4 +19,4 @@ Additionally the development of TraceHub makes use of the following open source 
 ## Browser testing
 [![BrowserStack](http://i.imgur.com/Pg0utrk.png)](http://browserstack.com/)
 
-Special thanks to the support of [BrowserStack](http://browserstack.com/) so real cross browser testing on multiple desktop and mobile platforms is possible.
+Special thanks to the support of [BrowserStack](https://browserstack.com/) so real cross browser testing on multiple desktop and mobile platforms is possible. And [App Live](https://app-live.browserstack.com) supports testing Android apps and iOS apps on rich collections of real mobile devices.
